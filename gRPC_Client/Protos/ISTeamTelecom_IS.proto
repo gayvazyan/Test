@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcISTeamTelecom_IS";
+
+package ISTeamTelecomApi;
+
+import "google/protobuf/wrappers.proto";
+
+message DecimalValue {
+
+    // Whole units type of the value
+    int64 units = 1;
+
+    // Nano units of the value
+    sfixed32 nanos = 2;
+}
+
+service IntegrationService {
+  rpc CheckPaymentData(CheckPaymentDataRequest) returns (CheckPaymentDataResponse) {}
+  rpc NotifyPayment(NotifyPaymentRequest) returns (NotifyPaymentResponse) {}
+  rpc CheckPaymentDataAvailable(CheckPaymentDataAvailableRequest) returns (CheckPaymentDataAvailableResponse) {}
+  rpc ConfigurePayment(ConfigurePaymentRequest) returns (ConfigurePaymentResponse) {}
+  rpc NotifyCancel(NotifyCancelRequest) returns (NotifyCancelResponse) {}
+  rpc CheckStatus(CheckStatusRequest) returns (CheckStatusResponse) {}
+}
+
+message CheckPaymentDataRequest {
+    google.protobuf.StringValue PhoneNumber = 1;
+    google.protobuf.StringValue CustomerId = 2;
+    google.protobuf.Int32Value ServiceType = 3;
+}
+
+message CheckPaymentDataResponse {
+    google.protobuf.Int32Value Code = 1;
+    google.protobuf.StringValue Message = 2;
+    DecimalValue Debt = 3;    
+    DecimalValue Balance = 4;
+    google.protobuf.StringValue AccountNumber = 5;
+    google.protobuf.StringValue CustomerName = 6;
+    google.protobuf.StringValue YyyyMm = 7;
+    google.protobuf.StringValue CustomerId = 8;
+    google.protobuf.Int32Value Id = 9;
+    google.protobuf.StringValue PaidByIdram = 10;    
+}
+
+message NotifyPaymentRequest {
+    DecimalValue Amount = 1;
+    google.protobuf.StringValue SourceId = 2;
+    google.protobuf.StringValue TransactionDate = 3;
+    google.protobuf.StringValue CustomerId = 4;
+    google.protobuf.StringValue PhoneNumber = 5;
+    google.protobuf.Int32Value ServiceType = 6;
+}
+
+message NotifyPaymentResponse {
+    google.protobuf.Int32Value Code = 1;
+    google.protobuf.StringValue Message = 2;
+    google.protobuf.StringValue ExternalTransactionId = 3;
+    google.protobuf.StringValue CustomerId = 4;
+}
+
+message CheckStatusRequest {
+    google.protobuf.StringValue ReceiptId = 1;
+    google.protobuf.StringValue TransactionDate = 2;	
+}
+
+message CheckStatusResponse {	
+    google.protobuf.StringValue Code = 1;
+    google.protobuf.StringValue Message = 2;
+}
+
+message CheckPaymentDataAvailableRequest {
+	
+}
+
+message CheckPaymentDataAvailableResponse {
+	
+}
+
+message ConfigurePaymentRequest {
+	
+}
+
+message ConfigurePaymentResponse {
+	
+}
+
+message NotifyCancelRequest {
+	
+}
+
+message NotifyCancelResponse {
+	
+}

@@ -1,0 +1,146 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcISArmsoftLoan_IS";
+
+package ISArmsoftLoanApi;
+
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/timestamp.proto";
+
+message DecimalValue {
+
+    // Whole units type of the value
+    int64 units = 1;
+
+    // Nano units of the value
+}
+
+service IntegrationService {
+
+  rpc CheckPaymentData(CheckPaymentDataRequest) returns (CheckPaymentDataResponse) {}
+  rpc NotifyPayment(NotifyPaymentRequest) returns (NotifyPaymentResponse) {}
+  rpc CheckPaymentDataAvailable(CheckPaymentDataAvailableRequest) returns (CheckPaymentDataAvailableResponse) {}
+  rpc ConfigurePayment(ConfigurePaymentRequest) returns (ConfigurePaymentResponse) {}
+  rpc NotifyCancel(NotifyCancelRequest) returns (NotifyCancelResponse) {}
+  rpc CheckStatus(CheckStatusRequest) returns (CheckStatusResponse) {}
+}
+
+enum IdentifierType {
+    None = 0;
+    Agreement = 1;
+    Loan = 2;
+    Account = 3;
+    Card = 4;
+    AccountOrCard = 5;
+}
+
+message RepayType {
+    int32 Id = 1;
+    repeated Translation Translations = 2;
+    bool IsAmountEditable = 3;
+}
+
+message Translation {
+    google.protobuf.StringValue Language = 1;
+    google.protobuf.StringValue Text = 2;
+    int32 TypeId = 3;
+}
+
+message CheckPaymentDataRequest {
+    google.protobuf.StringValue Identifier = 1;
+    IdentifierType IdentifierType = 2;
+    google.protobuf.StringValue Passport = 3;
+    google.protobuf.Int32Value RepayType = 4;
+}
+
+message CheckPaymentDataResponse {
+    google.protobuf.StringValue Currency = 1;
+	google.protobuf.StringValue FeeCurrency = 2;
+	google.protobuf.Timestamp NearRepayDate = 3;
+	google.protobuf.StringValue Name = 4;
+	google.protobuf.StringValue Code = 5;
+	DecimalValue PenAmounts = 6;
+	DecimalValue NearInterest = 8;
+	DecimalValue NearPrincipal = 9;
+	DecimalValue NearFee = 10;
+	DecimalValue DebtAmount = 11;
+	DecimalValue OverdueFee = 12;
+	DecimalValue OverdueInterest = 13;
+	DecimalValue OverduePrincipal = 14;
+    DecimalValue OtherDebt = 15;
+	DecimalValue PrincipalRem = 7;
+    DecimalValue PrincipalFine = 16;
+    DecimalValue InterestFine = 17;
+    DecimalValue BankReferenceRate = 18;
+    DecimalValue PastdueSumInterest = 19;
+    DecimalValue UnusedPartsInterestFine = 20;
+    DecimalValue OverdueUnusedPartsInterest = 21;
+    DecimalValue UnusedPartsInterest = 22;
+    DecimalValue PrematureRepaymentFee = 23;
+    DecimalValue CurrencyFluctuationCharge = 24;
+    int32 CurrentRepayTypeId = 25;
+	repeated RepayType RepayTypes = 26;
+}
+
+message CheckPaymentDataAvailableRequest {
+	google.protobuf.StringValue Identifier = 1;
+    IdentifierType IdentifierType = 2;
+    google.protobuf.StringValue Passport = 3;
+    google.protobuf.Int32Value RepayType = 4;
+    DecimalValue Amount = 5;
+}
+
+message CheckPaymentDataAvailableResponse {
+    google.protobuf.StringValue Currency = 1;
+	google.protobuf.StringValue FeeCurrency = 2;
+	google.protobuf.Timestamp NearRepayDate = 3;
+	google.protobuf.StringValue Name = 4;
+	google.protobuf.StringValue Code = 5;
+	DecimalValue PenAmounts = 6;
+	DecimalValue PrincipalRem = 7;
+	DecimalValue NearInterest = 8;
+	DecimalValue NearPrincipal = 9;
+	DecimalValue NearFee = 10;
+	DecimalValue DebtAmount = 11;
+	DecimalValue OverdueFee = 12;
+	DecimalValue OverdueInterest = 13;
+	DecimalValue OverduePrincipal = 14;
+    DecimalValue OtherDebt = 15;
+    DecimalValue PrincipalFine = 16;
+    DecimalValue InterestFine = 17;
+    DecimalValue BankReferenceRate = 18;
+    DecimalValue PastdueSumInterest = 19;
+    DecimalValue UnusedPartsInterestFine = 20;
+    DecimalValue OverdueUnusedPartsInterest = 21;
+    DecimalValue UnusedPartsInterest = 22;
+    DecimalValue PrematureRepaymentFee = 23;
+    DecimalValue CurrencyFluctuationCharge = 24;
+    int32 CurrentRepayTypeId = 25;
+	repeated RepayType RepayTypes = 26;
+}
+
+message NotifyPaymentRequest {
+	google.protobuf.StringValue Identifier = 1;
+    IdentifierType IdentifierType = 2;
+    google.protobuf.StringValue Passport = 3;
+    google.protobuf.Int32Value RepayType = 4;
+    DecimalValue Amount = 5;
+    google.protobuf.StringValue TransactionId = 6;
+}
+
+message NotifyPaymentResponse {
+	google.protobuf.StringValue ExtTransactionId = 1;
+}
+
+message CheckStatusRequest {
+    google.protobuf.StringValue TransactionId = 1;
+}
+
+message CheckStatusResponse {
+	google.protobuf.StringValue ExtTransactionId = 1;
+}
+
+message ConfigurePaymentRequest {}
+message ConfigurePaymentResponse {}
+message NotifyCancelRequest {}
+message NotifyCancelResponse {}

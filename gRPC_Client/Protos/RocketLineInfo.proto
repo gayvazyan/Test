@@ -1,0 +1,127 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcConveyorIntegrationService";
+
+package ConveyorIntegrationServiceApi;
+
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/timestamp.proto";
+
+
+message DecimalValue {
+
+    // Whole units type of the value
+    int64 units = 1;
+
+    // Nano units of the value
+}
+
+
+service RocketLineInfo {
+    rpc GetRocketLineInfo (GetRocketLineInfoRequest) returns (GetRocketLineInfoResponse) {};
+    rpc GetRocketLineLimitsAndTerms (GetRocketLineLimitsAndTermsRequest) returns (GetRocketLineLimitsAndTermsResponse) {};
+    rpc GetRocketLineAgreementSignMessage (GetRocketLineAgreementSignMessageRequest) returns (GetRocketLineAgreementSignMessageResponse) {};
+}
+
+message GetRocketLineInfoRequest {
+    ClientIdentifier ClientIdentifier = 1;
+}
+
+message GetRocketLineInfoResponse {
+    RocketLineLimits Limits = 1;
+    ExtEligibility Eligibility = 2;
+    UiSectionsSettings UiSettings = 3;
+}
+
+message GetRocketLineLimitsAndTermsRequest {
+    ClientIdentifier ClientIdentifier = 1;
+    ClientIdentifier PartnerIdentifier = 2;
+}
+
+message GetRocketLineLimitsAndTermsResponse {
+    repeated LoanCalculatedTermInfo Terms = 1;
+    RocketLineLimits Limits = 2;
+    ExtEligibility Eligibility = 3;
+}
+
+message GetRocketLineAgreementSignMessageRequest {
+    ClientIdentifier ClientIdentifier = 1;
+    ClientIdentifier PartnerIdentifier = 2;
+    int32 Duration = 3;
+    DecimalValue Amount = 4;
+}
+
+message GetRocketLineAgreementSignMessageResponse {
+    float EffRate = 1;
+    string Message = 2;
+}
+
+
+enum EligibilityReason {
+    Unknown = 0;
+    BlackList = 1;
+    Overdue = 2;
+    Canceled = 3;
+    LimitExhausted = 4;
+    NoLimit = 5;
+    Blocked = 6;
+}
+
+enum LoanRepaymentScheduleType {
+    None = 0;
+    AfterTerm = 1;
+    Annuity = 2;
+}
+
+message BankInfo {
+    int32 ClientId = 1;
+    int32 UserId = 2;
+}
+
+message ClientIdentifier {
+    google.protobuf.StringValue SSN = 1;
+    int32 PlatformClientId = 2;
+    BankInfo BankInfo = 3;
+}
+
+message RocketLineLimits {
+    DecimalValue ApprovedLimit = 1;
+    DecimalValue AvailableLimit = 2;
+    DecimalValue UsedLimit = 3;
+    DecimalValue MinAmountLimit = 4;
+}
+
+message ExtEligibility {
+    google.protobuf.StringValue Message = 1;
+    bool IsEligible = 2;
+    optional EligibilityReason Reason = 3;
+    google.protobuf.Timestamp UpdatedOn = 4;
+}
+
+message UiSectionsSettings {
+    bool DisplayWhatIsRocketLine = 1;
+    bool DisplayHowPay = 2;
+    bool DisplayHowGet = 3;
+    bool DisplayHowUse = 4;
+    bool DisplayUsePaymentLimitSwitcher = 5;
+    bool DisplayIncreaseButton = 6;
+    bool DisplayApplyButton = 7;
+    bool DisplayVerifyButton = 8;
+    bool display_approved_limit = 9;
+    bool DisplayAvailableLimit = 10;
+    bool DisplayUsedLimit = 11;
+    bool UsePaymentLimitSwitcherEnabled = 12;
+}
+
+message LoanCalculatedTermInfo {
+    int32 PatternId = 1;
+    LoanRepaymentScheduleType PaymentType = 2;
+    DecimalValue MinAmount = 3;
+    DecimalValue MaxAmount = 4;
+    int32 Month = 5;
+    float Rate = 6;
+    float PartnerChargeRate = 7;
+    google.protobuf.Timestamp MaturityDate = 8;
+    google.protobuf.Timestamp StartDate = 9;
+    double DaysCount = 10;
+}

@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcECommerceCRM";
+
+package ECommerceApi;
+
+import "google/protobuf/wrappers.proto";
+
+
+
+ enum RiskFlags
+{
+    NotRisky = 0;
+    NotResidentialCard = 1;
+}
+
+
+service ECommerceCRM {
+    rpc CreateWhiteListedCard(CreateWhiteListedCardRequest) returns (CreateWhiteListedCardResponse) {}
+    rpc UpdateWhiteListedCard(UpdateWhiteListedCardRequest) returns (UpdateWhiteListedCardResponse) {}
+    rpc RemoveWhiteListedCard(RemoveWhiteListedCardRequest) returns (RemoveWhiteListedCardResponse) {}
+    rpc GetWhiteListedCards(GetWhiteListedCardsRequest) returns (GetWhiteListedCardsResponse) {}
+     rpc VerifyCard(VerifyCardRequest) returns (VerifyCardResponse) {}
+}
+
+message WhiteListedCard
+{
+    int32 Id = 1;
+    int32 ClientId = 2;
+    google.protobuf.StringValue CardIdentifier = 3;
+    bool IsBound = 4;
+    RiskFlags RiskFlags = 5;
+}
+
+message CreateWhiteListedCardRequest {
+    int32 ClientId = 1;
+    google.protobuf.StringValue CardIdentifier = 2;
+    bool IsBound = 3;
+    RiskFlags RiskFlags = 4;
+}
+
+message CreateWhiteListedCardResponse {
+    int32 Id = 1;
+}
+
+message UpdateWhiteListedCardRequest {
+    int32 Id = 1;
+    int32 ClientId = 2;
+    google.protobuf.StringValue CardIdentifier = 3;
+    bool IsBound = 4;
+    RiskFlags RiskFlags = 5;
+}
+
+message UpdateWhiteListedCardResponse {}
+
+message RemoveWhiteListedCardRequest {
+    int32 WhiteListedCardId = 1;
+}
+
+message RemoveWhiteListedCardResponse {}
+
+message GetWhiteListedCardsRequest{
+    google.protobuf.Int32Value ClientId = 1;
+    google.protobuf.StringValue CardNumber = 2;
+    optional RiskFlags RiskFlags = 3;
+    google.protobuf.Int32Value Page = 4;
+    google.protobuf.Int32Value PageSize = 5;
+}
+
+message GetWhiteListedCardsResponse
+{
+  repeated WhiteListedCard WhiteListedCards = 1;
+   int32 TotalCount = 2;
+}
+
+message VerifyCardRequest
+{
+    google.protobuf.StringValue BindingId  = 1;
+    google.protobuf.StringValue SSN = 2;
+    google.protobuf.StringValue CreatedBy = 3;    
+}
+
+message VerifyCardResponse {
+    bool IsVerified = 1;   
+}

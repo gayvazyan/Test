@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcEkengAdapter";
+
+package EkengAdapterApi.v1;
+
+import "google/protobuf/wrappers.proto";
+
+service EkengAdapter {
+	rpc GetSsnInfoByPassport(GetSsnInfoByPassportRequest) returns (GetSsnInfoByPassportResponse) {}
+	rpc GetCitizenInfoBySSN(GetCitizenInfoBySsnRequest) returns (GetCitizenInfoBySsnResponse) {}
+}
+
+message DocumentIdentifier{
+    google.protobuf.StringValue  DocumentType = 1;
+    google.protobuf.StringValue  DocumentNumber = 2;
+ }
+
+ message Citizenship{
+    google.protobuf.StringValue  CountryName = 1;
+    google.protobuf.StringValue  CountryCode = 2;
+ }
+
+ message AVVRegistrationAddress{
+    google.protobuf.StringValue  LocationCode = 1; ///need to get from object type
+    google.protobuf.StringValue  Region = 2;
+    google.protobuf.StringValue  Community = 3;
+    google.protobuf.StringValue  Residence = 4;
+    google.protobuf.StringValue  Street = 5;
+    google.protobuf.StringValue  Building = 6;
+    google.protobuf.StringValue  BuildingType = 7;
+    google.protobuf.StringValue  Apartment = 8;
+ }
+
+ message AVVDocument{
+    DocumentIdentifier  DocumentIdentifier = 1;
+    google.protobuf.StringValue  DocumentDepartment = 2;
+    Citizenship  Citizenship = 3;
+    google.protobuf.StringValue  LastName = 4;
+    google.protobuf.StringValue  FirstName = 5;
+    google.protobuf.StringValue  MiddleName = 6;
+    google.protobuf.StringValue  EnglishLastName = 7;
+    google.protobuf.StringValue  EnglishFirstName = 8;
+    google.protobuf.StringValue  EnglishMiddleName = 9;
+    google.protobuf.StringValue  BirthDate = 10;
+    google.protobuf.StringValue  Gender = 11;
+    google.protobuf.StringValue  IssuanceDate = 12;
+    google.protobuf.StringValue  ValidityDate = 13;
+ }
+
+ message PassportData{
+    google.protobuf.StringValue  PNum = 1;
+    google.protobuf.StringValue  SSNIndicator = 2;
+    google.protobuf.StringValue  Photo = 3;
+    google.protobuf.StringValue  IsDead = 4;
+    repeated AVVDocument AVVDocuments = 5;
+    AVVRegistrationAddress  AVVRegistrationAddress = 6;
+ }
+
+ message GetCitizenInfoBySsnRequest{
+    google.protobuf.StringValue  SocialCardNumber = 1;
+ }
+
+ message GetCitizenInfoBySsnResponse{
+    google.protobuf.StringValue  LastName = 1;
+    google.protobuf.StringValue  FirstName = 2;
+    google.protobuf.StringValue  SSN = 3;
+    PassportData  PassportData = 4;
+    google.protobuf.StringValue  ECivil = 5;
+    google.protobuf.StringValue  VehicleInfo = 6;
+    google.protobuf.StringValue  DrivingLicense = 7;
+    google.protobuf.StringValue  ERegister = 8;
+    google.protobuf.StringValue  CesData = 9;
+ }
+
+ message GetSsnInfoByPassportRequest{
+    google.protobuf.StringValue  PassportNumber = 1;
+ }
+
+ message GetSsnInfoByPassportResponse{
+    google.protobuf.StringValue  SocialSecurityNumber = 1;
+    google.protobuf.StringValue  FullName = 2;
+    google.protobuf.StringValue  AVVRegistrationAddress = 3;
+ }

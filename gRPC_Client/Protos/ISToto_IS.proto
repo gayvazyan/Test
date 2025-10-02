@@ -1,0 +1,97 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcISToto_IS";
+
+package ISTotoApi;
+
+import "google/protobuf/wrappers.proto";
+
+message DecimalValue {
+
+    // Whole units type of the value
+    int64 units = 1;
+
+    // Nano units of the value
+    sfixed32 nanos = 2;
+}
+
+service IntegrationService {
+
+  rpc CheckPaymentData(CheckPaymentDataRequest) returns (CheckPaymentDataResponse) {}
+  rpc NotifyPayment(NotifyPaymentRequest) returns (NotifyPaymentResponse) {}
+  rpc CheckPaymentDataAvailable(CheckPaymentDataAvailableRequest) returns (CheckPaymentDataAvailableResponse) {}
+  rpc ConfigurePayment(ConfigurePaymentRequest) returns (ConfigurePaymentResponse) {}
+  rpc NotifyCancel(NotifyCancelRequest) returns (NotifyCancelResponse) {}
+  rpc CheckStatus(CheckStatusRequest) returns (CheckStatusResponse) {}
+}
+
+message CheckPaymentDataRequest {
+    google.protobuf.StringValue CustomerId = 1;
+}
+
+message CheckPaymentDataResponse {
+    DocType DocType = 1;
+    google.protobuf.StringValue DocNumber = 2;    
+}
+
+message NotifyPaymentRequest {
+	google.protobuf.StringValue CustomerId = 1;
+    DecimalValue Amount = 2;
+    google.protobuf.StringValue TransactionId = 3;
+    int32 RefAccountId = 4;
+}
+
+message NotifyPaymentResponse { }
+
+message CheckPaymentDataAvailableRequest {
+    google.protobuf.StringValue CustomerId = 1;
+    DecimalValue Amount = 2;    
+    int32 RefAccountId = 3;
+}
+
+message CheckPaymentDataAvailableResponse {
+	DocType DocType = 1;
+    google.protobuf.StringValue DocNumber = 2;
+}
+
+message ConfigurePaymentRequest { }
+
+message ConfigurePaymentResponse { }
+
+message NotifyCancelRequest { }
+
+message NotifyCancelResponse { }
+
+message CheckStatusRequest {
+    google.protobuf.StringValue TransactionId = 1;
+}
+
+message CheckStatusResponse { }
+
+enum DocType {
+    None = 0; // dummy value
+    Passport = 1;
+    RefugeePassport = 2;
+    MilitaryCard = 3;
+    DriversLicense = 4;
+    BirthCertificate = 5;
+    AlienRegistration = 6;
+    TaxIdentification = 7;
+    SSN = 8;
+    LegPersonRegNumber = 9;
+    SUPassport = 10;
+    IDCard = 11;
+    TempAuthorizDocument = 12;
+    ShelterAuthDoc = 13;
+    InternAuthDoc = 14;
+    ARMSpecialPassport = 15;
+    TempNoCitizen = 16;
+    TempProtect = 17;
+    CustomerIdentificationNumber = 21;
+    IBEICode = 22;
+    NationalIdentityNumber = 23;
+    Visa = 24;
+    RequestSocialCard = 30;
+    UndefinedID = 31;
+}
+

@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcISIntercom_IS";
+
+package ISIntercomApi;
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/timestamp.proto";
+
+message DecimalValue {
+
+    // Whole units type of the value
+    int64 units = 1;
+
+    // Nano units of the value
+    sfixed32 nanos = 2;
+}
+
+service IntegrationService {	
+
+    rpc CheckPaymentData(CheckPaymentDataRequest) returns (CheckPaymentDataResponse) {}
+    rpc NotifyPayment(NotifyPaymentRequest) returns (NotifyPaymentResponse) {}
+    rpc CheckPaymentDataAvailable(CheckPaymentDataAvailableRequest) returns (CheckPaymentDataAvailableResponse) {}
+    rpc ConfigurePayment(ConfigurePaymentRequest) returns (ConfigurePaymentResponse) {}
+    rpc NotifyCancel(NotifyCancelRequest) returns (NotifyCancelResponse) {}
+    rpc CheckStatus(CheckStatusRequest) returns (CheckStatusResponse) {}
+}
+
+message CheckPaymentDataRequest {
+    google.protobuf.StringValue CustomerId = 1;
+}
+
+message CheckPaymentDataResponse {
+    google.protobuf.StringValue CustomerName = 1;
+    DecimalValue DebtAmount = 2;
+    google.protobuf.StringValue Address = 3;
+    google.protobuf.Timestamp DebtDate = 4;
+}
+
+message NotifyPaymentRequest {
+	google.protobuf.StringValue CustomerId = 1;
+    DecimalValue Amount = 2;
+}
+
+message NotifyPaymentResponse {}
+
+message CheckPaymentDataAvailableRequest {
+	google.protobuf.StringValue CustomerId = 1;
+	DecimalValue Amount = 2;
+}
+
+message CheckPaymentDataAvailableResponse {
+    google.protobuf.StringValue CustomerName = 1;
+    DecimalValue DebtAmount = 2;
+    google.protobuf.StringValue Address = 3;
+    google.protobuf.Timestamp DebtDate = 4;
+}
+
+message ConfigurePaymentRequest {}
+
+message ConfigurePaymentResponse {}
+
+message NotifyCancelRequest {}
+
+message NotifyCancelResponse {}
+
+message CheckStatusRequest {}
+
+message CheckStatusResponse {}

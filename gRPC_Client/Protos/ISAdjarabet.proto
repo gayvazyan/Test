@@ -1,0 +1,113 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcISAdjarabet_IS";
+
+package ISAdjarabetApi;
+
+import "google/protobuf/wrappers.proto";
+
+
+message DecimalValue {
+
+    // Whole units type of the value
+    int64 units = 1;
+
+    // Nano units of the value
+    sfixed32 nanos = 2;
+}
+
+
+service IntegrationService {
+  rpc CheckPaymentData(CheckPaymentDataRequest) returns (CheckPaymentDataResponse) {}
+  rpc NotifyPayment(NotifyPaymentRequest) returns (NotifyPaymentResponse) {}
+  rpc CheckPaymentDataAvailable(CheckPaymentDataAvailableRequest) returns (CheckPaymentDataAvailableResponse) {}
+  rpc ConfigurePayment(ConfigurePaymentRequest) returns (ConfigurePaymentResponse) {}
+  rpc NotifyCancel(NotifyCancelRequest) returns (NotifyCancelResponse) {}
+  rpc CheckStatus(CheckStatusRequest) returns (CheckStatusResponse) {}
+}
+
+message CheckPaymentDataRequest {
+    google.protobuf.StringValue CustomerId = 1;
+}
+
+message CheckPaymentDataResponse {
+    int32 UserId = 1;
+    google.protobuf.StringValue UserName = 2;
+    google.protobuf.StringValue Currency = 3;
+    DecimalValue TransactionLimit = 4;
+    DecimalValue CurrentBalance = 5;
+    bool BlockStatus = 6;
+    google.protobuf.StringValue DocNumber = 7;
+    DocType DocType = 8;
+}
+
+message CheckPaymentDataAvailableRequest {
+    google.protobuf.StringValue CustomerId = 1;
+    DecimalValue Amount = 2;
+    PartnerChannel Channel = 3;
+}
+
+message CheckPaymentDataAvailableResponse {
+    int32 UserId = 1;
+    google.protobuf.StringValue UserName = 2;
+    google.protobuf.StringValue Currency = 3;
+    DecimalValue TransactionLimit = 4;
+    DecimalValue CurrentBalance = 5;
+    bool BlockStatus = 6;
+    google.protobuf.StringValue DocNumber = 7;
+    DocType DocType = 8;
+}
+
+message NotifyPaymentRequest {
+    google.protobuf.StringValue CustomerId = 1;
+    DecimalValue Amount = 2;
+    google.protobuf.StringValue TransactionId = 3;
+    PartnerChannel Channel = 4;
+}
+
+message NotifyPaymentResponse {
+    google.protobuf.StringValue ExtTransactionId = 1;
+}
+
+message ConfigurePaymentRequest {}
+message ConfigurePaymentResponse {}
+message NotifyCancelRequest {}
+message NotifyCancelResponse {}
+message CheckStatusRequest {}
+message CheckStatusResponse {}
+
+enum PartnerChannel {
+    Unknown = 0;
+    Desktop = 1;
+    Mobile = 2;
+    Pos = 3;
+    Terminal = 4;
+    GamingTerminal = 5;
+}
+
+enum DocType {
+    None = 0;
+    Passport = 1;
+    RefugeePassport = 2;
+    MilitaryCard = 3;
+    DriversLicense = 4;
+    BirthCertificate = 5;
+    AlienRegistration = 6;
+    TaxIdentification = 7;
+    SSN = 8;
+    LegPersonRegNumber = 9;
+    SUPassport = 10;
+    IDCard = 11;
+    TempAuthorizDocument = 12;
+    ShelterAuthDoc = 13;
+    InternAuthDoc = 14;
+    ARMSpecialPassport = 15;
+    TempNoCitizen = 16;
+    TempProtect = 17;
+    CustomerIdentificationNumber = 21;
+    IBEICode = 22;
+    NationalIdentityNumber = 23;
+    Visa = 24;
+    RequestSocialCard = 30;
+    UndefinedID = 31;
+}

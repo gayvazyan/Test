@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcCardVerification";
+
+package CardVerificationApi.v1;
+
+import "google/protobuf/wrappers.proto";
+
+service CardVerification {
+	rpc  SSNCheck(SSNCheckRequest) returns (SSNCheckResponse) {}
+}
+
+message SSNCheckRequest {
+	google.protobuf.StringValue UserName = 1;
+	google.protobuf.StringValue OrderId = 2;
+	google.protobuf.StringValue SocialNumber = 3;
+}
+
+message SSNCheckResponse {	
+}

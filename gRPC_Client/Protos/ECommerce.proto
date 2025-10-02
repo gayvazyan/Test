@@ -1,0 +1,201 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcECommerce";
+
+package ECommerceApi;
+
+import "google/protobuf/wrappers.proto";
+
+
+message DecimalValue {
+
+    // Whole units type of the value
+    int64 units = 1;
+
+    // Nano units of the value
+}
+enum PageView {
+    DESKTOP = 0;
+    MOBILE = 1;
+}
+
+enum FlowType {
+    OneStep = 0;
+    TwoStep = 1;
+}
+
+enum TransactionStatus {
+    Init = 0;
+    Succeeded = 1;
+    Registered = 2;
+    PaySubmitted = 4;
+    Refunded = 8;
+    Deposited = 16;
+    Cancelled = 32;
+}
+
+service ECommerce {
+	rpc SetBalanceShowAcceptance(AcceptBalanceShowRequest) returns (AcceptBalanceShowResponse) {}
+	rpc GetBoundCards(GetBoundCardsRequest) returns (GetBoundCardsResponse) {}
+    rpc Deposit(DepositRequest) returns (DepositResponse) {}
+	rpc Refund(RefundRequest) returns (RefundResponse) {}
+    rpc Reverse(ReverseRequest) returns (ReverseResponse) {}
+    rpc PaymentWithoutBound(PaymentWithoutBoundRequest) returns (PaymentResponse) {}
+    rpc PaymentWithBound(PaymentWithBoundRequest) returns (PaymentResponse) {}
+    rpc BindCard(BindCardRequest) returns (BindCardResponse) {}
+    rpc UnBindCard(UnBindCardRequest) returns (UnBindCardResponse) {}
+    rpc CheckStatusAndUpdateTransactionRegistry(CheckStatusRequest) returns (CheckStatusResponse) {}
+}
+
+message AcceptBalanceShowRequest {
+	int32 ClientId = 1;
+    google.protobuf.StringValue BindingId = 2;
+}
+
+message AcceptBalanceShowResponse {}
+
+message GetBoundCardsRequest {
+	int32 ClientId = 1;
+}
+
+message GetBoundCardsResponse {
+	repeated BoundCardInfo BoundCards = 1;
+}
+
+message BoundCardInfo {
+    google.protobuf.StringValue BindingId = 1;
+    google.protobuf.StringValue CardNumber = 2;
+    bool IsBalanceShowAwailable = 3;
+    bool IsBalanceShowAccepted = 4;
+    google.protobuf.StringValue Currency = 5;
+    DecimalValue Balance = 6;
+    google.protobuf.StringValue BankName = 7;
+}
+
+message DepositRequest {
+    google.protobuf.StringValue ReferenceId = 1;
+    google.protobuf.StringValue OrderId = 2;
+    DecimalValue  Amount = 3;
+}
+
+message DepositResponse {}
+
+message RefundRequest {
+    google.protobuf.StringValue ReferenceId = 1;
+    google.protobuf.StringValue OrderId = 2;
+    DecimalValue  Amount = 3;
+}
+
+message RefundResponse {}
+
+message ReverseRequest {
+    google.protobuf.StringValue ReferenceId = 1;
+    google.protobuf.StringValue OrderId = 2;
+}
+
+message ReverseResponse {}
+
+message PaymentWithoutBoundRequest {
+    google.protobuf.StringValue ReferenceId = 1;
+    int32 TerminalId = 2;
+    DecimalValue  Amount = 3;
+    int32 ClientId = 4;
+    google.protobuf.StringValue Currency = 5;
+    google.protobuf.StringValue ReturnUrl = 6;
+    PageView PageView = 7;
+    FlowType FlowType = 8;
+    CustomerDeviceInfo CustomerDeviceInfo = 9;
+    NotBoundCardIdentifier NotBoundCardInfo = 10;
+}
+
+message PaymentWithBoundRequest {
+    google.protobuf.StringValue ReferenceId = 1;
+    int32 TerminalId = 2;
+    DecimalValue  Amount = 3;
+    int32 ClientId = 4;
+    google.protobuf.StringValue Currency = 5;
+    google.protobuf.StringValue ReturnUrl = 6;
+    PageView PageView = 7;
+    FlowType FlowType = 8;
+    CustomerDeviceInfo CustomerDeviceInfo = 9;
+    BoundCardIdentifier BoundCardInfo = 10;
+}
+
+message BindCardRequest {
+    google.protobuf.StringValue ReferenceId = 1;
+    int32 TerminalId = 2;
+    DecimalValue  Amount = 3;
+    int32 ClientId = 4;
+    google.protobuf.StringValue Currency = 5;
+    google.protobuf.StringValue ReturnUrl = 6;
+    PageView PageView = 7;
+    FlowType FlowType = 8;
+    CustomerDeviceInfo CustomerDeviceInfo = 9;
+    NotBoundCardIdentifier NotBoundCardInfo = 10;
+}
+
+message PaymentResponse {
+    bool Is3DSPending  = 1;
+    google.protobuf.StringValue Redirect = 2;
+    ThreeDSData ThreeDSData = 3;
+}
+
+message BindCardResponse {
+    bool Is3DSPending  = 1;
+    google.protobuf.StringValue Redirect = 2;
+    ThreeDSData ThreeDSData = 3;
+    google.protobuf.StringValue BindingId = 4;
+}
+
+message NotBoundCardIdentifier {
+    google.protobuf.StringValue Pan = 1;
+    google.protobuf.StringValue HolderName = 2;
+    google.protobuf.StringValue Month = 3;
+    google.protobuf.StringValue Year = 4;
+    google.protobuf.StringValue CVV = 5;
+}
+
+message BoundCardIdentifier {
+    google.protobuf.StringValue BindingId = 1;
+    google.protobuf.StringValue CVV = 2;
+}
+
+message CustomerDeviceInfo {
+    google.protobuf.StringValue UserAgent = 1;
+    google.protobuf.StringValue OS = 2;
+    google.protobuf.StringValue OSVersion = 3;
+    bool IsMobile = 4;
+    google.protobuf.StringValue ScreenPrint = 5;
+    int32 ColorDepth = 6;
+    google.protobuf.StringValue ScreenHeight = 7;
+    google.protobuf.StringValue ScreenWidth = 8;
+    google.protobuf.StringValue Plugins = 9;
+    bool JavaEnabled = 10;
+    google.protobuf.StringValue BrowserLanguage = 11;
+    google.protobuf.StringValue BrowserTimeZone = 12;
+    int32 BowserTimeZoneOffset = 13;
+    bool JavascriptEnabled = 14;
+}   
+
+message ThreeDSData {
+    google.protobuf.StringValue AscUrl = 1;
+    google.protobuf.StringValue PaReq = 2;
+    google.protobuf.StringValue CReq = 3;
+    google.protobuf.StringValue TermUrl = 4;
+}
+
+message UnBindCardRequest {
+    google.protobuf.StringValue BindingId = 1;
+	int32 ClientId = 2;
+}
+
+message UnBindCardResponse {}
+
+message CheckStatusRequest {
+    google.protobuf.StringValue ReferenceId = 1;
+    google.protobuf.StringValue OrderId = 2;
+}
+
+message CheckStatusResponse {
+    TransactionStatus Status = 1;
+}

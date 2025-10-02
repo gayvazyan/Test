@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcIntercom";
+
+package ISIntercomApi;
+
+import "google/protobuf/wrappers.proto";
+
+service ISIntercom {
+	rpc GetPartners(GetPartnersRequest) returns (GetPartnersResponse) {}
+}
+
+message GetPartnersRequest{}
+
+message GetPartnersResponse {
+	 repeated google.protobuf.StringValue Partners = 1;
+}
+
+

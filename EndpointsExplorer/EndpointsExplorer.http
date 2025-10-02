@@ -1,0 +1,13 @@
+@EndpointsExplorer_HostAddress = http://localhost:5082
+
+GET {{EndpointsExplorer_HostAddress}}/test?testId=15
+
+###
+
+GET {{EndpointsExplorer_HostAddress}}/test?testId=200
+
+###
+
+GET {{EndpointsExplorer_HostAddress}}/test?testId=-25
+
+###
